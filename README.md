@@ -1,0 +1,103 @@
+# HUCF/Unimontes Study Agent — Architecture & Engineering Showcase
+
+> **Live Pilot:** https://hucf-unimontes-study-agent.pages.dev *(live pilot — pre-edital, in development)*  
+> **Portuguese companion:** [`README.pt-BR.md`](./README.pt-BR.md) · **Changelog:** [`SHOWCASE-CHANGELOG.md`](./SHOWCASE-CHANGELOG.md) · **License:** Viewing & evaluation only ([`LICENSE`](./LICENSE))
+
+**Built by:** [Gabriel Gomes da Silva (`GOMESAI`)](https://github.com/GOMESAI) · [LinkedIn](https://www.linkedin.com/in/gabriel-gomes-599030142) — Nursing Technician (`CTI` & Surgical Unit, `UNIMONTES`, Montes Claros, MG) transitioning into Health Data & Software Engineering (`ADS`, `Unigranrio | Afya`).
+
+---
+
+## Honest Status & Scope Notices
+
+- **Pre-edital pilot (`IN DEVELOPMENT`):** Targets the authorized public civil-service exam for **Hospital Universitário Clemente de Faria, Montes Claros, Unimontes (HUCF/Unimontes)**. Official exam notice (*edital*), exam board, syllabus, weights, and dates have **not** been published yet; **`2027` is only a possible forecast**.
+- **Strictly two tracks:** **Nursing Technician** (*Técnico em Enfermagem*) and **Nurse** (*Enfermeiro*). Shared subjects are reused inside both tracks rather than split into an artificial third track.
+- **No affiliation & no guarantee:** Independent project — **not** official HUCF/Unimontes, not affiliated with exam boards or prep courses, and makes **no approval guarantee**.
+- **Showcase role:** This public repository documents the architecture, methodology, security posture, and fictional-data interface previews behind the live pilot. Production source code, content, prompts, and data stay in a separate private repository.
+
+---
+
+## Why This Exists (Beyond a Generic Chatbot)
+
+Hospital shift workers (`12×36` schedules, night shifts, short breaks) face three recurring failures with generic study chats:
+1. **Hallucinated rules & outdated norms:** Free-form chatbots mix up Technician vs. Nurse legal scopes or cite revoked professional resolutions as current.
+2. **Broken continuity & review backlog:** Traditional apps dump overwhelming overdue queues after consecutive shifts instead of resuming precisely where the learner stopped.
+3. **Premature cost & privacy exposure:** Calling expensive LLMs or collecting personal data before validating verified source grounding creates avoidable LGPD and budget risk.
+
+This system takes a **base-first** engineering approach: verified official sources, deterministic retrieval with honest refusal, automated quality gates, and strict security headers come **before** generative AI.
+
+---
+
+## Key Features (For Recruiters & Product Reviewers)
+
+- **Two role-isolated tracks:** *Nursing Technician* and *Nurse* — strict retrieval filtering prevents nurse-exclusive scope from leaking into technician study sessions.
+- **Renameable study modes:** **Mentor** (structured hints before answers, gap diagnosis) and **Study Buddy** (*Colega de Estudos*, collaborative step-by-step recall). Custom display names are strictly validated against institution/impersonation abuse and alter label only — never accuracy rules.
+- **Resume-where-you-left-off memory:** Single persistent learner checkpoint (`Continue de onde parou`) across blocks, lessons, questions, and active simulations, tailored to short duty blocks (`~40 min`) and longer off-duty sessions (`2–3 h`).
+- **Error notebook with taxonomy:** Every miss is classified (knowledge gap, reading extrapolation, attribution boundary, unit calculation, revoked-norm trap, or **high-confidence error / hypercorrection priority**).
+- **Spaced review (`24h / 7d / 30d`):** FSRS-ready scheduling schema with a **hard daily cap of `15` items** to eliminate shift-work guilt and backlog spirals.
+- **Timed simulation (`SIMULAÇÃO`):** Locks hints and answer keys while the clock runs, saves answers incrementally on every click (reload-safe), and requires a post-simulation debrief targeting the weakest subject.
+- **Official-source citations with honest refusal:** Every factual response cites verified public Brazilian sources. Below relevance thresholds — or when asked about unpublished exam rules — the system **refuses instead of guessing**.
+
+---
+
+## Architecture Overview
+
+![Landing desktop preview with fictional example dashboard](./assets/screenshots/landing-desktop.png)
+
+```mermaid
+flowchart LR
+    U["Student Browser\n(Mobile-First Static UI)"] --> CF["Cloudflare Pages\n(Static public/ + Security Headers)"]
+    U --> API["Server-Side Functions\n(Same-Origin Proxy & Guardrails)"]
+    API --> WAI["Cloudflare Workers AI\n(Native Binding — Primary, ZDR)"]
+    WAI -. "automatic fallback" .-> GQ["Groq Free Tier\n(Backup LLM & Future STT)"]
+    API -. "safe base fallback" .-> BASE["Verified Local Base\n(BM25 + Revoked-Norm Guards)"]
+    U -. "planned sync (RLS)" .-> SB["Supabase Free\n(Auth + Strict Row-Level Security)"]
+```
+
+- **Hosting & Edge:** Cloudflare Pages serving a lightweight static front end (`HTML5`, `CSS3`, vanilla `ES Modules`, zero mandatory Node build step) paired with server-side Pages Functions.
+- **AI Resilience Cascade:** Native `AI` binding (Cloudflare Workers AI, Zero Data Retention / no training on Free tier) → Groq Free backup (no training by default) → honest `base_only` fallback so studying never crashes on provider limits.
+- **Database & Privacy:** Supabase Free with strict Row-Level Security isolating every learner row to its owner, plus right-to-erasure deletion flow. Only intentionally public runtime configuration (`SUPABASE_URL`, publishable browser key) is surfaced to the client; server keys (`GROQ_API_KEY` etc.) stay strictly inside Cloudflare encrypted environment bindings.
+- **Planned Turn-Based Voice (Gated):** Browser-native `SpeechSynthesis` (`pt-BR`) plus push-to-talk `STT` cascade with mandatory editable transcript confirmation before sending. Currently gated off (`VOICE_ENABLED` disabled; `Permissions-Policy: microphone=()` enforced).
+
+Deep dives: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md) · [`docs/SECURITY-OVERVIEW.md`](./docs/SECURITY-OVERVIEW.md) · [`docs/BUILD-STORY.md`](./docs/BUILD-STORY.md)
+
+---
+
+## Engineering Method & Validation
+
+- **Triad Governance (`IN DEVELOPMENT` — plain-text note, no fabricated seal):**
+  - **Ptah (Builder):** Executes pipelines, retrieval, UI, and serverless proxy stages.
+  - **Ma'at (Auditor with Veto):** Enforces automated checks on citations, track boundaries, revoked norms, strict CSP, secret scans, and originality — any veto blocks release.
+  - **Thoth (Explainer & Memory):** Maintains plain-PT-BR rationales, versioned changelog, and chronological engineering diary.
+- **Automated Verification (Private Repo Baseline):** `38` automated unit/integration checks passing alongside the Ma'at QA gate (`0` errors), covering retrieval thresholds, revoked-law redirects, calculation accuracy checks, strict CSP hygiene, and secret/leak scanning.
+- **Live End-to-End Validation:** A `20`-question blind Portuguese benchmark run against the live pilot verified grounded responses, automatic fallback resilience (`17/17` grounded answered live via backup + `3` honest base-gate refusals; `19/20` clinically/legally accurate on first pass), and zero-downtime prompt/retrieval tuning afterward.
+- **Versioned Remapping:** All educational items carry status flags (`pre_edital_simulation`) so publishing the official *edital* triggers a tracked, versioned remap rather than silent overwrites.
+
+---
+
+## Fictional-Data Interface Previews
+
+All captures below show **only fictional example labels or empty initial state** — no real student name, email, progress, or commercial question-bank item is included.
+
+| Mobile-like Narrow View (~496px headless) | Empty Workspace Home | Timed Simulation Entry | Empty Error & Memory Panel |
+| :---: | :---: | :---: | :---: |
+| ![Narrow landing](./assets/screenshots/landing-mobile-496px.png) | ![Workspace home](./assets/screenshots/app-home-desktop.png) | ![Simulation entry](./assets/screenshots/app-sim-desktop.png) | ![Error and memory](./assets/screenshots/app-memory-desktop.png) |
+
+*(Note: headless browser viewport floor on Windows renders at `496px`; physical `~390px` mobile device validation is scheduled before open pilot expansion.)*
+
+---
+
+## What Is Intentionally Not in This Repository
+
+To protect intellectual property, learner privacy, and security posture, this public showcase **deliberately excludes**:
+- The commercial study content, original question bank, commentary, competency blueprints, and pre-exam PDF guides;
+- RAG system prompts, benchmark item sets, model evaluation sheets, and internal exam-calibration notes;
+- Production front-end source code, serverless API implementations, pipeline scripts, and automated test fixtures;
+- Database schema SQL definitions, environment files, pricing hypotheses, and operational secrets.
+
+This separation is an intentional engineering boundary: the private repository remains the single source of truth, and updates flow here **only** through an explicit default-deny allowlist with fail-closed secret scanning and human diff review before any push.
+
+---
+
+## Viewing & Evaluation License
+
+This showcase repository is provided strictly for **viewing and technical evaluation by recruiters, hiring managers, and collaborators**. No open-source license is granted, and **no reuse, redistribution, or commercial use** of content, design, documentation, or branding is permitted without explicit written permission from the author. See [`LICENSE`](./LICENSE).

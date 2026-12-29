@@ -1,0 +1,44 @@
+# Engineering Methodology & Triad Governance
+
+> **Status:** `IN DEVELOPMENT` — *plain-text governance note only (no fabricated or borrowed seal artwork).*
+
+---
+
+## 1. Triad Governance (Functional Separation of Duties)
+
+Rather than letting a single workflow write, approve, and publish unverified content, development is divided into three explicit gates plus owner sign-off:
+
+| Role | Responsibility | Authority Boundary |
+| :--- | :--- | :--- |
+| **Ptah (Builder)** | Builds ingestion, retrieval, PDF generation, front-end views, and serverless proxy stages. | Cannot self-approve clinical accuracy, privacy, public copy, git pushes, or launch. |
+| **Ma'at (Auditor with Veto)** | Runs automated checks on citations, track boundaries, revoked norms, CSP hygiene, secret leaks, and originality. | Any veto blocks progression or publication until fixed and re-tested. |
+| **Thoth (Explainer & Memory)** | Produces plain-language PT-BR rationales, versioned changelogs, and provenance-tagged diary records. | Preserves historical decisions additively — never rewrites past errors away. |
+| **Project Owner (Human Control)** | Nursing domain check, stage-gate approval, sole authority for commits, pushes, cloud secrets, and showcase sync. | Required explicitly before any production deploy or public showcase update. |
+
+---
+
+## 2. Core Engineering Rules (Summary)
+
+- **Source-Anchored Accuracy:** Every factual study item and answer must cite an active official public source. Revoked or superseded norms trigger explicit redirect alerts instead of being taught as current.
+- **Honest Refusal Over Guessing:** Out-of-base queries and unpublished exam parameters (cutoff scores, future exam board, syllabus weights) are refused transparently.
+- **Strict Two-Track Separation:** Technician-only items cannot claim nurse-exclusive tags, and nurse-exclusive context cannot leak into technician retrieval.
+- **Zero-Backlog Shift Design:** Daily spaced-review queues are hard-capped (`15` items/day) and simulations save incrementally on every click to tolerate interruptions and weak hospital connections.
+- **Simulation Integrity:** Timed simulations lock hints and answer keys while the clock runs and label results clearly as `SIMULAÇÃO`.
+- **Anti-Copy & Originality:** Study items, explanations, and summaries are authored originally; commercial third-party materials are never cloned.
+
+---
+
+## 3. Validation & Testing Approach
+
+- **Automated Private Gate (`0` errors baseline):** Checks schema integrity, citation presence, revoked-norm guards, forbidden-term isolation, strict CSP (zero inline `<script>` / event handlers), secret patterns, and SHA-256 manifest consistency.
+- **Automated Test Suite (`38` checks passing):** Covers retrieval precision/refusal, track isolation, programmatic clinical math verification (drip rates, dilution, pediatric oral rehydration), public bundle invariants, proxy security invariants, and benchmark rubric scoring.
+- **Headless Visual Inspection:** Multi-viewport captures and rendered DOM verification under strict `script-src 'self'` CSP headers caught real layout, orphan-box, and missing-control issues before release.
+- **Blind Live Evaluation:** A `20`-question blind Portuguese benchmark run against the deployed pilot tests factual grounding, revoked-norm traps, honest refusals, citation formatting, and automatic provider failover.
+
+---
+
+## 4. Versioning & Official *Edital* Remap Lifecycle
+
+1. During the **pre-edital** phase, every study item and simulation carries a `pre_edital_simulation` marker.
+2. When the official HUCF/Unimontes *edital* is published, the syllabus will be audited against the existing competency maps.
+3. Items are mapped, updated, retired, or added in a **versioned release** recorded in the changelog — preserving prior audit trails rather than overwriting history silently.

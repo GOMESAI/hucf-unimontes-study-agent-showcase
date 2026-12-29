@@ -1,0 +1,37 @@
+# Security & Privacy Overview
+
+> *High-level posture summary — omits concrete schema SQL, regex internals, and operational runbooks intentionally.*
+
+---
+
+## 1. Zero-Secret-in-Code Policy
+
+- **No credentials committed:** API keys, database passwords, `.env` files, and privileged backend tokens never enter Git, static front-end bundles, or chat logs.
+- **Cloud-native bindings:** Runtime secrets (such as backup LLM keys) live exclusively inside encrypted **Cloudflare Pages** environment bindings.
+- **Fail-closed secret scanning:** Both the private QA gate and the **public showcase allowlist sync** run automated secret/email/path/internal-term scanners and abort immediately on any match.
+- **Repository hygiene:** GitHub `Dependency graph`, `Dependabot alerts`, and `Dependabot security updates` are enabled on the private production repository (supplemented locally because native Secret Scanning is not included on Free private repos).
+
+---
+
+## 2. Front-End & Edge Hardening
+
+- **Strict Content Security Policy:** `script-src 'self'` enforced via HTTP response headers — zero inline scripts and zero inline DOM event handlers anywhere in production pages.
+- **Standard security headers active on the live pilot:** `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Strict-Transport-Security`, and `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`.
+- **Voice gated by default:** Audio transcription endpoint fails closed (`403`) until explicitly enabled alongside deliberate `microphone=(self)` review. Raw audio is never stored.
+- **Same-origin API checks & payload caps:** Server-side endpoints reject cross-origin `POST` requests, bound request sizes, sanitize outbound error codes, apply best-effort rate limiting, and mask common Brazilian PII patterns before outbound AI calls.
+- **Safe custom-label validation:** User-chosen display names for `Mentor` / `Study Buddy` are checked synchronously with hashed blocklist tokens to prevent impersonation without shipping offensive or restricted strings in plaintext client code.
+
+---
+
+## 3. LGPD (Brazil — Law 13.709/2018) Posture
+
+- **Data minimization:** Zero patient data, zero CPF/RG collection, zero banking details, and zero behavioral tracking ads.
+- **Local-first transparency:** In the current pilot UI, study state resides locally in the learner's browser with **one-click JSON/CSV export** and **immediate wipe**.
+- **Cross-device sync design (Supabase):** Every table enforces strict owner-only **Row-Level Security**, backed by a user-scoped erasure function and MFA (TOTP) for admin accounts. Privileged `service_role` / secret keys are never exposed to browsers.
+- **AI privacy alignment:** Primary free-tier inference (`Workers AI`) offers Zero Data Retention and no training on Free tier; backup (`Groq Free`) does not train on customer data by default.
+
+---
+
+## 4. Public Showcase Boundary
+
+Updates to this public repository flow solely from an explicit **default-deny allowlist** inside the private repository. Every candidate sync is scanned for secrets, personal emails, internal exam parameters, and restricted paths, and requires **manual diff review and explicit owner approval** before pushing.

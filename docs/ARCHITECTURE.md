@@ -1,0 +1,68 @@
+# Architecture Overview
+
+> **Live Pilot:** https://hucf-unimontes-study-agent.pages.dev *(pre-edital, in development)*  
+> *High-level conceptual view only — production source code, prompts, and database SQL remain private.*
+
+---
+
+## System Diagram
+
+```mermaid
+flowchart TB
+    subgraph Client["Student Device (Mobile-First Static PWA Shell)"]
+        UI["Static Front End\n(HTML5 / CSS3 / Vanilla ES Modules)"]
+        LOC["Local Study State\n(Offline-Friendly Resume, Export & Wipe)"]
+        RET["Client-Side Lexical Retrieval\n(Track Isolation + Revoked-Norm Guards)"]
+    end
+
+    subgraph Edge["Cloudflare Pages (Edge & Serverless)"]
+        HDR["Strict Security Headers\n(CSP script-src 'self', DENY, HSTS, microphone=())"]
+        ASK["Server-Side Ask Proxy\n(Same-Origin, Rate Limit, PII Scrub, Base-First Gate)"]
+        CFG["Runtime Public Config Endpoint\n(Boolean Flags + Public URL/Key Only)"]
+        STT["Gated Voice STT Endpoint\n(Disabled by Default — Turn-Based Cascade Plan)"]
+    end
+
+    subgraph AI["AI Resilience Cascade (Zero-Card Free Tiers)"]
+        WAI["Cloudflare Workers AI Binding\n(Primary — Zero Data Retention / No Training)"]
+        GQ["Groq Free Tier\n(Automatic Backup LLM & Planned Whisper STT)"]
+    end
+
+    subgraph DB["Supabase Free (Auth & Cross-Device Sync — Planned UI Wire)"]
+        AUTH["Email Auth + Admin MFA (TOTP)"]
+        RLS["Row-Level Security\n(Owner-Only Policies + LGPD Erasure)"]
+    end
+
+    UI --> HDR
+    UI --> LOC
+    UI --> RET
+    UI --> ASK
+    UI --> CFG
+    UI -. "gated (future)" .-> STT
+    ASK --> WAI
+    WAI -. "fallback on error/empty" .-> GQ
+    GQ -. "fallback on limit/outage" .-> RET
+    STT -. "planned (future)" .-> GQ
+    UI -. "planned sync" .-> AUTH
+    AUTH --> RLS
+```
+
+---
+
+## Architectural Design Choices
+
+1. **Base-First Before Generative AI:** Every question goes through lexical retrieval and track filtering **first**. When no verified official chunk meets the relevance threshold, the server refuses immediately without invoking an LLM — preventing hallucinations and conserving daily free quotas.
+2. **Zero-Card, Privacy-Respecting Free Stack:**
+   - **Cloudflare Pages** hosts static assets globally with commercial use allowed and zero server management.
+   - **Cloudflare Workers AI** serves as the primary model binding (ZDR, no training on Free tier, hard daily Neuron cap with zero surprise billing).
+   - **Groq Free** acts as automatic failover when the primary model fails, returns empty content, or hits capacity (no training by default).
+   - **Supabase Free** provides PostgreSQL, Auth, and strict owner-only Row-Level Security without requiring a credit card during pilot validation.
+3. **Resilient Degradation (4-Layer Failure Margin):**
+   - If the primary AI provider fails → automatic fallback to the backup provider.
+   - If both AI providers hit quota or timeout → graceful fallback to verified local base excerpts (`base_only`).
+   - If browser storage is wiped or exported → clean LGPD JSON/CSV export and full reset remain instant.
+   - **Planned voice option:** Turn-based only (`SpeechSynthesis` local TTS + push-to-talk STT cascade with **mandatory editable transcript confirmation** before sending, zero raw audio persisted, and full text fallback).
+4. **Public-Safe Runtime Configuration Only:**
+   - Only intentionally public non-secret configuration (`SUPABASE_URL`, publishable browser key guarded by RLS, and capability booleans) is ever returned to browsers.
+   - Server-side credentials (such as `GROQ_API_KEY`) live solely in encrypted Cloudflare Pages environment bindings — never in Git, static bundles, or logs.
+   - An origin normalizer sanitizes accidentally pasted API path suffixes back to the root Supabase project origin.
+5. **Strict Static-Asset Discipline:** Zero inline scripts, zero inline event handlers, zero external tracking scripts, and zero third-party runtime Python packages (`Python 3.12 stdlib` for the private build/QA pipeline).

@@ -1,0 +1,50 @@
+# Agente de Estudo HUCF/Unimontes — Vitrine Técnica para Recrutadores
+
+> **Piloto ao vivo:** https://hucf-unimontes-study-agent.pages.dev *(piloto em desenvolvimento — pré-edital)*  
+> **Versão principal em inglês:** [`README.md`](./README.md) · **Histórico:** [`SHOWCASE-CHANGELOG.md`](./SHOWCASE-CHANGELOG.md) · **Licença:** Somente visualização e avaliação ([`LICENSE`](./LICENSE))
+
+**Autor:** [Gabriel Gomes da Silva (`GOMESAI`)](https://github.com/GOMESAI) · [LinkedIn](https://www.linkedin.com/in/gabriel-gomes-599030142) — Técnico em Enfermagem (`CTI` e `Bloco Cirúrgico`, `UNIMONTES`, Montes Claros — MG), em transição para Engenharia e Ciência de Dados em Saúde (`ADS`, `Unigranrio | Afya`).
+
+---
+
+## Avisos honestos (permanentes)
+
+- **Piloto pré-edital (`IN DEVELOPMENT`):** voltado à preparação para o concurso público autorizado para o **Hospital Universitário Clemente de Faria, Montes Claros, Unimontes (HUCF/Unimontes)**. O edital oficial ainda não foi publicado; banca, conteúdo programático, pesos e datas são desconhecidos — **`2027` é apenas *possível previsão***.
+- **Apenas duas trilhas:** **Técnico em Enfermagem** e **Enfermeiro** (sem 3ª trilha artificial de tronco comum).
+- **Sem vínculo e sem garantia:** projeto independente, não oficial do HUCF/Unimontes, sem afiliação a bancas ou cursinhos e **sem garantia de aprovação**.
+
+---
+
+## Resumo para recrutadores
+
+Em vez de um chatbot genérico, este sistema adota abordagem ***base-first*** para profissionais de enfermagem em rotina de plantão (`12×36`):
+
+- **Isolamento estrito entre trilhas** (`Técnico` vs `Enfermeiro`) impedindo confusão entre atos supervisionados e privativos;
+- **Modos renomeáveis** (**Mentor** e **Colega de Estudos**), com validação contra personificação — mudar o nome altera apenas o rótulo, nunca as regras de precisão;
+- **Retomada exata** (*"Continue de onde parou"*) adaptada a blocos curtos de plantão (`~40 min`) e blocos de folga (`2–3 h`);
+- **Caderno de erros com taxonomia** (incluindo prioridade máxima para **alta confiança + erro**);
+- **Revisão espaçada (`24h / 7d / 30d`)** pronta para `FSRS`, com **teto diário de `15` itens** contra acúmulo;
+- **Simulado cronometrado (`SIMULAÇÃO`)** com dicas/gabarito bloqueados durante o relógio, salvamento incremental a cada clique e debrief obrigatório;
+- **Citações oficiais com recusa honesta** quando um assunto não consta na base verificada.
+
+---
+
+## Arquitetura, método e segurança
+
+- **Infraestrutura:** Cloudflare Pages (`public/` estático + Pages Functions) + binding nativo **Workers AI** (ZDR / sem treino no plano gratuito) + backup **Groq Free** + fallback local `base_only` + **Supabase Free** com **RLS estrita** (`auth.uid()`). **Voz em turnos** permanece planejada e travada por política (`VOICE_ENABLED` desligado; `microphone=()` ativo).
+- **Governança Tríade (`IN DEVELOPMENT`, nota textual apenas):** **Ptah** (execução) · **Ma'at** (auditoria com veto) · **Thoth** (explicação em PT-BR e memória).
+- **Validação real:** `38` testes automatizados + gate Ma'at com `0` erros no repositório privado + benchmark cego ao vivo de `20` perguntas em PT-BR validando cascata de fallback e recusa honesta (`17/17` respondidas ao vivo via backup + `3` recusas honestas; `19/20` clinicamente/legalmente exatas na primeira rodada).
+
+Veja mais detalhes (em inglês): [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md) · [`docs/SECURITY-OVERVIEW.md`](./docs/SECURITY-OVERVIEW.md) · [`docs/BUILD-STORY.md`](./docs/BUILD-STORY.md).
+
+---
+
+## O que foi intencionalmente mantido privado
+
+Por razões comerciais, de segurança e de privacidade (LGPD), **não** estão neste repositório público: banco de questões, comentários, guias PDF pré-prova, prompts de sistema, código-fonte de produção/API/pipeline, definições SQL do banco, parâmetros internos de prova, arquivos de ambiente ou dados de alunos. As atualizações desta vitrine passam por **allowlist explícita (*default deny*)**, varredura automática *fail-closed* de segredos/e-mails e revisão humana do diff antes de qualquer push público.
+
+---
+
+## Licença
+
+Repositório público exclusivo para **visualização e avaliação técnica**. Nenhuma licença open-source é concedida; qualquer reutilização de conteúdo, documentação ou marca exige autorização prévia por escrito do autor ([`LICENSE`](./LICENSE)).
