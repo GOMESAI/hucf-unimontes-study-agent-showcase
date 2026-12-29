@@ -31,9 +31,9 @@ Em vez de um chatbot genérico, este sistema adota abordagem ***base-first*** pa
 
 ## Arquitetura, método e segurança
 
-- **Infraestrutura:** Cloudflare Pages (`public/` estático + Pages Functions) + binding nativo **Workers AI** (ZDR / sem treino no plano gratuito) + backup **Groq Free** + fallback local `base_only` + **Supabase Free** com **RLS estrita** (`auth.uid()`). **Voz em turnos** permanece planejada e travada por política (`VOICE_ENABLED` desligado; `microphone=()` ativo).
+- **Infraestrutura:** Cloudflare Pages (`public/` estático + Pages Functions + `sw.js v3` sem precache de HTML) + binding nativo **Workers AI** (provedor principal validado ao vivo em `~11 Neurons`/resposta, ZDR / sem treino no plano gratuito) + backup **Groq Free** + fallback local `base_only` + sincronização opcional **Supabase Free** via `fetch` puro (zero CDN, **RLS estrita**). **Voz em turnos** ativa no navegador (`SpeechSynthesis` + `Web Speech` com prévia editável obrigatória; backup Whisper no servidor segue travado por `VOICE_ENABLED`).
 - **Governança Tríade (`IN DEVELOPMENT`, nota textual apenas):** **Ptah** (execução) · **Ma'at** (auditoria com veto) · **Thoth** (explicação em PT-BR e memória).
-- **Validação real:** `38` testes automatizados + gate Ma'at com `0` erros no repositório privado + benchmark cego ao vivo de `20` perguntas em PT-BR validando cascata de fallback e recusa honesta (`17/17` respondidas ao vivo via backup + `3` recusas honestas; `19/20` clinicamente/legalmente exatas na primeira rodada).
+- **Validação real:** `44` testes automatizados + gate Ma'at com `0` erros no repositório privado + benchmark cego ao vivo de `20` perguntas em PT-BR + correção verificada ao vivo de `HTTP 308` *Pretty URLs* no Service Worker.
 
 Veja mais detalhes (em inglês): [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md) · [`docs/SECURITY-OVERVIEW.md`](./docs/SECURITY-OVERVIEW.md) · [`docs/BUILD-STORY.md`](./docs/BUILD-STORY.md).
 

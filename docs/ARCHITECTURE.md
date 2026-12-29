@@ -16,7 +16,7 @@ flowchart TB
     end
 
     subgraph Edge["Cloudflare Pages (Edge & Serverless)"]
-        HDR["Strict Security Headers\n(CSP script-src 'self', DENY, HSTS, microphone=())"]
+        HDR["Strict Security Headers\n(CSP script-src 'self', connect-src supabase, DENY, HSTS, microphone=(self))"]
         ASK["Server-Side Ask Proxy\n(Same-Origin, Rate Limit, PII Scrub, Base-First Gate)"]
         CFG["Runtime Public Config Endpoint\n(Boolean Flags + Public URL/Key Only)"]
         STT["Gated Voice STT Endpoint\n(Disabled by Default — Turn-Based Cascade Plan)"]
@@ -27,7 +27,7 @@ flowchart TB
         GQ["Groq Free Tier\n(Automatic Backup LLM & Planned Whisper STT)"]
     end
 
-    subgraph DB["Supabase Free (Auth & Cross-Device Sync — Planned UI Wire)"]
+    subgraph DB["Supabase Free (Optional Auth & Cross-Device Sync — Zero-CDN Fetch Client)"]
         AUTH["Email Auth + Admin MFA (TOTP)"]
         RLS["Row-Level Security\n(Owner-Only Policies + LGPD Erasure)"]
     end
@@ -64,5 +64,7 @@ flowchart TB
 4. **Public-Safe Runtime Configuration Only:**
    - Only intentionally public non-secret configuration (`SUPABASE_URL`, publishable browser key guarded by RLS, and capability booleans) is ever returned to browsers.
    - Server-side credentials (such as `GROQ_API_KEY`) live solely in encrypted Cloudflare Pages environment bindings — never in Git, static bundles, or logs.
-   - An origin normalizer sanitizes accidentally pasted API path suffixes back to the root Supabase project origin.
+   - **Workers AI primary extraction verified live:** Supporting multi-block OpenAI-style responses and disabling unnecessary reasoning tokens dropped fallback rate to zero (`~11 Neurons`/answer on the pilot test).
+   - **Service Worker v3 safety:** Navigation requests (`mode === "navigate"`), `*.html`, and `/api/*` bypass caching completely so Cloudflare Pages `308` Pretty URLs never trigger Chromium `net::ERR_FAILED` blank screens.
+   - **Zero-CDN Supabase sync:** Optional client sync uses pure `fetch`, `sessionStorage` tokens, a local weak-password denylist (`min 10 chars`), owner-only RLS, and a single-click LGPD cloud erasure RPC.
 5. **Strict Static-Asset Discipline:** Zero inline scripts, zero inline event handlers, zero external tracking scripts, and zero third-party runtime Python packages (`Python 3.12 stdlib` for the private build/QA pipeline).

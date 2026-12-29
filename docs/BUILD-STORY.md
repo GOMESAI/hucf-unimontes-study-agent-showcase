@@ -23,8 +23,7 @@ Deploying the live pilot on **Cloudflare Pages** (after moving past Cloudflare's
 - **Natural-language retrieval recall:** One Portuguese grammar question failed strict token coverage despite a high IDF score — fixed with a guarded high-confidence term rule while keeping out-of-base refusals intact.
 - **Mobile readability & exact citations:** Live responses revealed raw LaTeX formatting and minor citation-ID drift, immediately resolved via stricter prompt formatting rules and tighter benchmark scoring.
 
-### 6. Honest Next Steps
-- Fix primary Workers AI response extraction so daily free Neuron capacity carries the main load ahead of Groq failover.
-- Wire the opt-in **"Ask AI with official sources"** action and Supabase cross-device sync directly into the front-end UI.
-- Implement the planned gated turn-based voice flow (`SpeechSynthesis` + fallback `STT` with mandatory editable preview).
-- Complete physical `~390px` phone testing with nursing colleagues, followed by a versioned remap once the official *edital* is published.
+### 6. Production Debugging Wins & Next Steps
+- **Workers AI primary unlocked live:** After adding safe key-only diagnostics, disabling unnecessary thinking tokens and parsing multi-block response shapes moved primary traffic onto Cloudflare Workers AI (`~11 Neurons`/answer, ZDR), keeping Groq Free cleanly as automatic backup.
+- **Desktop blank screen root-caused & cured:** Cloudflare Pages *Pretty URLs* returns `HTTP 308` for `*.html`, which caused an earlier Service Worker precaching HTML to abort Chromium desktop navigations with `net::ERR_FAILED`. Moving to `sw.js v3` (bypassing navigations, `*.html`, and `/api/*` plus `no-store` headers on `/sw.js`) fixed it cleanly and was verified live across desktop views.
+- **Remaining:** Physical `~390px` mobile testing with nursing colleagues, optional activation of server-side Whisper backup (`VOICE_ENABLED`), and a versioned remap once the official *edital* is published.

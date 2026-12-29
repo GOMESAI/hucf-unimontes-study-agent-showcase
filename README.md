@@ -54,9 +54,9 @@ flowchart LR
 ```
 
 - **Hosting & Edge:** Cloudflare Pages serving a lightweight static front end (`HTML5`, `CSS3`, vanilla `ES Modules`, zero mandatory Node build step) paired with server-side Pages Functions.
-- **AI Resilience Cascade:** Native `AI` binding (Cloudflare Workers AI, Zero Data Retention / no training on Free tier) → Groq Free backup (no training by default) → honest `base_only` fallback so studying never crashes on provider limits.
-- **Database & Privacy:** Supabase Free with strict Row-Level Security isolating every learner row to its owner, plus right-to-erasure deletion flow. Only intentionally public runtime configuration (`SUPABASE_URL`, publishable browser key) is surfaced to the client; server keys (`GROQ_API_KEY` etc.) stay strictly inside Cloudflare encrypted environment bindings.
-- **Planned Turn-Based Voice (Gated):** Browser-native `SpeechSynthesis` (`pt-BR`) plus push-to-talk `STT` cascade with mandatory editable transcript confirmation before sending. Currently gated off (`VOICE_ENABLED` disabled; `Permissions-Policy: microphone=()` enforced).
+- **AI Resilience Cascade:** Native `AI` binding (Cloudflare Workers AI primary, `@cf/google/gemma-4-26b-a4b-it`, Zero Data Retention / no training on Free tier, verified live at `~11 Neurons`/answer) → Groq Free backup (no training by default) → honest `base_only` fallback so studying never crashes on provider limits.
+- **Database & Privacy:** Supabase Free with strict Row-Level Security isolating every learner row to its owner, plus right-to-erasure deletion flow, wired optionally via a zero-CDN fetch client (`sessionStorage` session only). Only intentionally public runtime configuration (`SUPABASE_URL`, publishable browser key) is surfaced to the client; server keys stay strictly inside Cloudflare encrypted environment bindings.
+- **Turn-Based Voice:** Browser-native `SpeechSynthesis` (`pt-BR`) plus push-to-talk `STT` with mandatory editable transcript confirmation before sending and zero raw audio persistence (`microphone=(self)`). Server-side Whisper backup stays intentionally gated off until explicitly enabled (`VOICE_ENABLED`).
 
 Deep dives: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md) · [`docs/SECURITY-OVERVIEW.md`](./docs/SECURITY-OVERVIEW.md) · [`docs/BUILD-STORY.md`](./docs/BUILD-STORY.md)
 
@@ -68,8 +68,8 @@ Deep dives: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) · [`docs/METHODOLO
   - **Ptah (Builder):** Executes pipelines, retrieval, UI, and serverless proxy stages.
   - **Ma'at (Auditor with Veto):** Enforces automated checks on citations, track boundaries, revoked norms, strict CSP, secret scans, and originality — any veto blocks release.
   - **Thoth (Explainer & Memory):** Maintains plain-PT-BR rationales, versioned changelog, and chronological engineering diary.
-- **Automated Verification (Private Repo Baseline):** `38` automated unit/integration checks passing alongside the Ma'at QA gate (`0` errors), covering retrieval thresholds, revoked-law redirects, calculation accuracy checks, strict CSP hygiene, and secret/leak scanning.
-- **Live End-to-End Validation:** A `20`-question blind Portuguese benchmark run against the live pilot verified grounded responses, automatic fallback resilience (`17/17` grounded answered live via backup + `3` honest base-gate refusals; `19/20` clinically/legally accurate on first pass), and zero-downtime prompt/retrieval tuning afterward.
+- **Automated Verification (Private Repo Baseline):** `44` automated unit/integration checks passing alongside the Ma'at QA gate (`0` errors), covering retrieval thresholds, revoked-law redirects, calculation accuracy checks, strict CSP hygiene, Service Worker navigation bypass, showcase default-deny sync, and secret/leak scanning.
+- **Live End-to-End Validation:** A `20`-question blind Portuguese benchmark run against the live pilot verified grounded responses, automatic fallback resilience (`17/17` grounded answered live via backup + `3` honest base-gate refusals; `19/20` clinically/legally accurate on first pass), followed by Workers AI extraction tuning (`primaryFallbackReason: null`, `~11 Neurons`/answer) and a live fix for Cloudflare Pages `308` Pretty URLs interacting with the Service Worker.
 - **Versioned Remapping:** All educational items carry status flags (`pre_edital_simulation`) so publishing the official *edital* triggers a tracked, versioned remap rather than silent overwrites.
 
 ---
