@@ -2,6 +2,12 @@
 
 All entries record **public showcase changes** only, referencing the **private production commit (short hash)** they were derived from.
 
+## `2026-12-30` — `v0.6.12 → v0.6.13`: iOS/WebKit TTS Hardening, `?v=22` Cache-Busting & Dual Adaptive Theme *(private source: `af7f99f`)*
+- Updated [`README.md`](./README.md) and [`README.pt-BR.md`](./README.pt-BR.md) to reflect:
+  - **`v0.6.12`:** unified `?v=22` cache-busting (`sw.js v22`, `SKIP_WAITING`, HTML `no-cache`, loop-guarded `controllerchange`), iOS/WebKit synchronous post-cancel `speechSynthesis`, unconditional watchdog cancel + `no_start` error surfacing, single default-voice `pt-BR` fallback retry, and async AI tap-highlight prompt (with `VOICE_ENABLED` untouched for server STT only);
+  - **`v0.6.13`:** **Dual Adaptive theme** (`Aço & Cristal` default + `Nocturne Triad` full dark mode via `1.2 KB` gzipped CSP-safe external script, permanent `44×44 px` toggle beside `Início`, `AA/AAA` contrast across both modes, `64px` sidebar alignment fix), and **`108`** passing private checks.
+- Zero commercial content, question-bank items, PDFs, private diary, SQL, prompts, or personal emails copied.
+
 ## `2026-12-30` — `v0.6.10 → v0.6.11`: Draggable Triad Quick Hub, Framing Fixes & Network-First PWA Auto-Update *(private source: `11fc356`)*
 - Updated [`README.md`](./README.md) and [`README.pt-BR.md`](./README.pt-BR.md) to reflect:
   - **`v0.6.10`:** draggable floating Triad orb (Pointer Events + viewport clamping + `↺ Canto` reset + relative persistence), non-blocking **Triad Quick Hub** (quick search/ask/local voice + 1-tap navigation shortcuts + `PR-09` timed-simulation guard), and `5` CSS framing fixes (`max-height`/`overflow-y`, `z-index` below sticky header, `safe-area-inset-bottom`, `object-fit: cover`, mobile 2-col tour controls);
