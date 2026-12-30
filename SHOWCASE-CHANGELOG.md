@@ -2,6 +2,9 @@
 
 All entries record **public showcase changes** only, referencing the **private production commit (short hash)** they were derived from.
 
+## `2026-12-30` — `v0.6.14-ios-silent-tts-stt-fix`: Silent TTS Detection, Audio/Mic Cross-Stop & Continuous iOS STT *(private source: `28364eb`)*
+- Updated [`README.md`](./README.md) and [`README.pt-BR.md`](./README.pt-BR.md) to reflect **`silent_playback`** fast-end detection (`boundary` + elapsed-time sanity check with post-`start` default-voice retry), larger iOS utterance chunks (`1200` chars), audio/mic cross-stop, continuous `STT` (`resultIndex` accumulation, silence auto-finalize, premature-pause auto-restart, guaranteed `"Parar"` → `"Falar"` reset), **`sw.js v24`** (`voice.js?v=24`, `app.js?v=24`), and **`109`** passing private checks (`VOICE_ENABLED` unchanged for server STT only).
+
 ## `2026-12-30` — `v0.6.13.1-pd-pn-nursing-toggle`: Nursing-Shift `PD` / `PN` Theme Icons & `sw.js v23` *(private source: `21e1a14`)*
 - Updated [`README.md`](./README.md) and [`README.pt-BR.md`](./README.pt-BR.md) to reflect compact nursing-shift theme labels (**`PD`** *Plantão Diurno* / **`PN`** *Plantão Noturno*) with minimalist inline medical-cross sun/moon SVG icons (`44×44 px` icon-only on mobile) and **`sw.js v23`** (`theme.js?v=23`).
 
