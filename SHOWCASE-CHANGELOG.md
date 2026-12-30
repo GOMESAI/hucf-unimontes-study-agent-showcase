@@ -2,6 +2,9 @@
 
 All entries record **public showcase changes** only, referencing the **private production commit (short hash)** they were derived from.
 
+## `2026-12-30` — `v0.6.13.1-pd-pn-nursing-toggle`: Nursing-Shift `PD` / `PN` Theme Icons & `sw.js v23` *(private source: `21e1a14`)*
+- Updated [`README.md`](./README.md) and [`README.pt-BR.md`](./README.pt-BR.md) to reflect compact nursing-shift theme labels (**`PD`** *Plantão Diurno* / **`PN`** *Plantão Noturno*) with minimalist inline medical-cross sun/moon SVG icons (`44×44 px` icon-only on mobile) and **`sw.js v23`** (`theme.js?v=23`).
+
 ## `2026-12-30` — `v0.6.12 → v0.6.13`: iOS/WebKit TTS Hardening, `?v=22` Cache-Busting & Dual Adaptive Theme *(private source: `af7f99f`)*
 - Updated [`README.md`](./README.md) and [`README.pt-BR.md`](./README.pt-BR.md) to reflect:
   - **`v0.6.12`:** unified `?v=22` cache-busting (`sw.js v22`, `SKIP_WAITING`, HTML `no-cache`, loop-guarded `controllerchange`), iOS/WebKit synchronous post-cancel `speechSynthesis`, unconditional watchdog cancel + `no_start` error surfacing, single default-voice `pt-BR` fallback retry, and async AI tap-highlight prompt (with `VOICE_ENABLED` untouched for server STT only);
