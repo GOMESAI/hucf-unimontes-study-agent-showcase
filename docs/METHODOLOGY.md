@@ -31,7 +31,7 @@ Rather than letting a single workflow write, approve, and publish unverified con
 ## 3. Validation & Testing Approach
 
 - **Automated Private Gate (`0` errors baseline):** Checks schema integrity, citation presence, revoked-norm guards, forbidden-term isolation, strict CSP (zero inline `<script>` / event handlers), secret patterns, and SHA-256 manifest consistency.
-- **Automated Test Suite (`38` checks passing):** Covers retrieval precision/refusal, track isolation, programmatic clinical math verification (drip rates, dilution, pediatric oral rehydration), public bundle invariants, proxy security invariants, and benchmark rubric scoring.
+- **Automated Test Suite (`53` checks passing):** Covers retrieval precision/refusal, strict track isolation across `7` revoked-norm guards (including `2024–2025` nursing council updates), programmatic clinical math verification (drip rates, dilution, pediatric oral rehydration, Dengue IV fluid expansion), 4-week shift-pilot schema & check-in invariants, continued error remediation wiring, strict `> 80%` level gating, safe shuffling invariants, public bundle invariants, proxy security invariants, and benchmark rubric scoring.
 - **Headless Visual Inspection:** Multi-viewport captures and rendered DOM verification under strict `script-src 'self'` CSP headers caught real layout, orphan-box, and missing-control issues before release.
 - **Blind Live Evaluation:** A `20`-question blind Portuguese benchmark run against the deployed pilot tests factual grounding, revoked-norm traps, honest refusals, citation formatting, and automatic provider failover.
 

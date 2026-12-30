@@ -2,6 +2,9 @@
 
 All entries record **public showcase changes** only, referencing the **private production commit (short hash)** they were derived from.
 
+## `2026-12-29` — `v0.5` 4-Week Shift Pilot, Anti-Memorization, Wound Care & Maternity Expansion *(private source: `a0d0999`)*
+- Updated [`README.md`](./README.md), [`README.pt-BR.md`](./README.pt-BR.md), [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md), and [`docs/BUILD-STORY.md`](./docs/BUILD-STORY.md) to reflect the **4-week Mon–Fri pilot** with `"Você está no plantão?"` adaptive pacing (`~40 min` vs. `2–3 h`), **continued error-study remediation**, **Fisher-Yates anti-memorization shuffling** (canonical key preservation), strict **`> 80%` level-unlock gate**, honest **`Ranking & Níveis`** panel (zero fake peers), **7 track-scoped revocation guards** (catching `COFEN 567/2018 → 787/2025`), updated clinical coverage summaries (2025–2026 updates, wound care, hospital immunization, obstetrics, and newborn care — high-level only, zero commercial items copied), **`sw.js v4`**, and **`53`** passing private checks.
+
 ## `2026-12-29` — Stage 4 Live Completion & Desktop SW Hotfix *(private source: `88b2eac`)*
 - Updated [`README.md`](./README.md), [`README.pt-BR.md`](./README.pt-BR.md), [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md), and [`docs/BUILD-STORY.md`](./docs/BUILD-STORY.md) to reflect verified live **Workers AI** primary (`~11 Neurons`/answer, zero fallback), opt-in base-first AI UI, turn-based local voice (`TTS`/`STT` with mandatory editable preview; server Whisper gated), optional zero-CDN **Supabase RLS** sync, **`44`** passing private checks, and the **Service Worker `v3`** fix for Cloudflare Pages `308` Pretty URLs.
 - Refreshed `assets/screenshots/app-memory-desktop.png` (still empty/fictional state, zero student data) showing the optional Supabase sync card.
