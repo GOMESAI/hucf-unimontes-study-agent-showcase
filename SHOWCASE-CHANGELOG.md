@@ -2,6 +2,10 @@
 
 All entries record **public showcase changes** only, referencing the **private production commit (short hash)** they were derived from.
 
+## `2026-12-30` — `v0.6.9`: Updated Statutory/Respiratory Coverage, `123` Official Acronyms & Post-Launch Expansion Staging *(private source: `6ef2408`)*
+- Updated [`README.md`](./README.md) and [`README.pt-BR.md`](./README.pt-BR.md) to reflect **`69`** official public sources (with honest `needs_full_pdf_check` status until full primary PDFs are archived locally), **`123`** curated health/nursing acronyms, **`sw.js v19`**, and a decoupled **locked post-launch expansion staging pattern** (validated separately with `same_level_group` rotation, `> 80%` mastery gate, and `4`-week duty/home plans without impacting the active pilot bundle).
+- Zero commercial content, question-bank items, study PDFs, clinical protocols, database SQL, prompts, or emails copied into the public showcase.
+
 ## `2026-12-30` — `v0.6.6 → v0.6.8-single-active-session`: Live DB Reconciliation, Obsidian-Glass Header, TTS Fix & Single-Active-Session Policy *(private source: `3e73625`)*
 - Updated [`README.md`](./README.md), [`README.pt-BR.md`](./README.pt-BR.md), [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md), [`docs/SECURITY-OVERVIEW.md`](./docs/SECURITY-OVERVIEW.md), and [`docs/BUILD-STORY.md`](./docs/BUILD-STORY.md) to reflect:
   - **`v0.6.6`:** live-database reconciliation (`28`-day window confirmed live, zero errors on two-user RLS transactional proof, anti-tamper guards);
