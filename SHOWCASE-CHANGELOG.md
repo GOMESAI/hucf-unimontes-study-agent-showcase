@@ -2,6 +2,12 @@
 
 All entries record **public showcase changes** only, referencing the **private production commit (short hash)** they were derived from.
 
+## `2026-12-30` — `v0.6.6 → v0.6.8-single-active-session`: Live DB Reconciliation, Obsidian-Glass Header, TTS Fix & Single-Active-Session Policy *(private source: `3e73625`)*
+- Updated [`README.md`](./README.md), [`README.pt-BR.md`](./README.pt-BR.md), [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md), [`docs/SECURITY-OVERVIEW.md`](./docs/SECURITY-OVERVIEW.md), and [`docs/BUILD-STORY.md`](./docs/BUILD-STORY.md) to reflect:
+  - **`v0.6.6`:** live-database reconciliation (`28`-day window confirmed live, zero errors on two-user RLS transactional proof, anti-tamper guards);
+  - **`v0.6.7`:** standardized pre-edital disclaimer, pure-CSS obsidian-glass header with clear `Início` cue, and hardened Chrome/Edge/Safari `speechSynthesis` playback (chunking, `resume()`, GC guard, real-`start` halo, honest error feedback);
+  - **`v0.6.8`:** server-enforced **single-active-session policy** (atomic monotonic session epoch, SHA-256 hashed CSPRNG tokens & random browser IDs, zero IP-only blocking, `401` API rejection, graceful unsaved-draft backup prompt, pre-signup & Terms notice, audited admin session revoke without exposing tokens/IPs), **`sw.js v18`**, and **`93`** passing private checks (zero production code, SQL dumps, prompts, PDFs, or emails copied).
+
 ## `2026-12-30` — `v0.6.5-cover-cleanup-tour-restore`: Header-Only Entry, Canonical HTTPS Redirects & Interactive Spotlight Tour *(private source: `82b98ac`)*
 - Updated [`README.md`](./README.md), [`README.pt-BR.md`](./README.pt-BR.md), [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md), and [`docs/BUILD-STORY.md`](./docs/BUILD-STORY.md) to reflect **header-only `Entrar`/`Começar` CTAs** (`360px` mobile-tight header, zero hero/footer duplicates), **canonical HTTPS auth-email redirects** (never `localhost`), **post-login floating agent button + dismissible `"Pronto para começar?"` balloon**, **local greeting-name customization**, **non-blocking interactive spotlight popup tour** (real view navigation, target element highlight, audio toggle, pause/resume step persistence, no auto-repeat for returning users), **`sw.js v15`**, and **`88`** passing private checks (zero production code, SQL dumps, prompts, PDFs, or emails copied).
 
