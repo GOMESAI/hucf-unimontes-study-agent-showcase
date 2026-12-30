@@ -26,8 +26,9 @@
 ## 3. LGPD (Brazil — Law 13.709/2018) Posture
 
 - **Data minimization:** Zero patient data, zero CPF/RG collection, zero banking details, and zero behavioral tracking ads.
-- **Local-first transparency:** In the current pilot UI, study state resides locally in the learner's browser with **one-click JSON/CSV export** and **immediate wipe**.
-- **Cross-device sync design (Supabase):** Every table enforces strict owner-only **Row-Level Security**, backed by a user-scoped erasure function and MFA (TOTP) for admin accounts. Privileged `service_role` / secret keys are never exposed to browsers.
+- **Hard-locked workspace & server-side JWT gate:** Anonymous visitors see only the public pre-edital cover (`#login` / `#cadastro`). Internal routes redirect back to login before loading study bundles, and AI endpoints verify caller JWTs server-side against Supabase Auth (`401` fail-closed, never using privileged `service_role` keys).
+- **Local-first cache with explicit wipe:** While signed in, progress caches locally for offline resilience and syncs via a debounced retry queue (*last-write-wins* by `updated_at`); signing out wipes account cache, session tokens, and queue markers from the device. Study progress is never persisted for logged-out visitors.
+- **High-level storage allocation (`12` RLS tables):** Credentials live solely inside managed authentication (`auth.users` hashed passwords); learner profile, pilot registration (`18+` + versioned consent), study history, and minimal dwell telemetry are isolated per owner via **Row-Level Security** (default deny, verified with a transactional two-user isolation test); developer observability and sanitized error alerts are gated exclusively by a server-side admin check; one-click cloud erasure removes all user rows including telemetry events.
 - **AI privacy alignment:** Primary free-tier inference (`Workers AI`) offers Zero Data Retention and no training on Free tier; backup (`Groq Free`) does not train on customer data by default.
 
 ---
