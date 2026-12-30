@@ -2,6 +2,12 @@
 
 All entries record **public showcase changes** only, referencing the **private production commit (short hash)** they were derived from.
 
+## `2026-12-30` — `v0.6.10 → v0.6.11`: Draggable Triad Quick Hub, Framing Fixes & Network-First PWA Auto-Update *(private source: `11fc356`)*
+- Updated [`README.md`](./README.md) and [`README.pt-BR.md`](./README.pt-BR.md) to reflect:
+  - **`v0.6.10`:** draggable floating Triad orb (Pointer Events + viewport clamping + `↺ Canto` reset + relative persistence), non-blocking **Triad Quick Hub** (quick search/ask/local voice + 1-tap navigation shortcuts + `PR-09` timed-simulation guard), and `5` CSS framing fixes (`max-height`/`overflow-y`, `z-index` below sticky header, `safe-area-inset-bottom`, `object-fit: cover`, mobile 2-col tour controls);
+  - **`v0.6.11`:** **network-first Service Worker (`sw.js v21`)** with offline fallback for code/data, `no-cache` asset headers, `controllerchange` safe one-shot auto-refresh on both cover and `/app` (never interrupts active simulations), clean redirect/PWA URLs (`start_url: "./"`, `/#login`), and **`103`** passing private checks.
+- Zero commercial content, question-bank items, PDFs, private diary, SQL, prompts, or personal emails copied.
+
 ## `2026-12-30` — `v0.6.9`: Updated Statutory/Respiratory Coverage, `123` Official Acronyms & Post-Launch Expansion Staging *(private source: `6ef2408`)*
 - Updated [`README.md`](./README.md) and [`README.pt-BR.md`](./README.pt-BR.md) to reflect **`69`** official public sources (with honest `needs_full_pdf_check` status until full primary PDFs are archived locally), **`123`** curated health/nursing acronyms, **`sw.js v19`**, and a decoupled **locked post-launch expansion staging pattern** (validated separately with `same_level_group` rotation, `> 80%` mastery gate, and `4`-week duty/home plans without impacting the active pilot bundle).
 - Zero commercial content, question-bank items, study PDFs, clinical protocols, database SQL, prompts, or emails copied into the public showcase.
