@@ -2,6 +2,9 @@
 
 All entries record **public showcase changes** only, referencing the **private production commit (short hash)** they were derived from.
 
+## `2026-12-30` — `v0.5.4-pilot-freeze`: Critical Care/IDs, AHA 2025 Day, Official Acronym Glossary & 4–6 Month Simulation *(private source: `b9f9e67`)*
+- Updated [`README.md`](./README.md), [`README.pt-BR.md`](./README.pt-BR.md), [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md), and [`docs/BUILD-STORY.md`](./docs/BUILD-STORY.md) to reflect the **4-week pilot freeze (`PR-16` immutable base methodology)**, **`55`** official public sources, **`106`** curated official health/nursing acronyms (stopword-safe BM25 expansion, `7` ISMP Brasil high-risk warnings, `2` ambiguous-acronym guards, and grounded AI prompt hints), dedicated **AHA 2025** BLS/ALS study day, recalibrated BM25 refusal floor (`7.0`), **`sw.js v8`**, **`64`** passing private checks, and quantitative `4`-week vs. `4–6` month capacity simulation summaries (zero commercial items, prompts, PDFs, or SQL copied).
+
 ## `2026-12-29` — `v0.5` 4-Week Shift Pilot, Anti-Memorization, Wound Care & Maternity Expansion *(private source: `a0d0999`)*
 - Updated [`README.md`](./README.md), [`README.pt-BR.md`](./README.pt-BR.md), [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md), and [`docs/BUILD-STORY.md`](./docs/BUILD-STORY.md) to reflect the **4-week Mon–Fri pilot** with `"Você está no plantão?"` adaptive pacing (`~40 min` vs. `2–3 h`), **continued error-study remediation**, **Fisher-Yates anti-memorization shuffling** (canonical key preservation), strict **`> 80%` level-unlock gate**, honest **`Ranking & Níveis`** panel (zero fake peers), **7 track-scoped revocation guards** (catching `COFEN 567/2018 → 787/2025`), updated clinical coverage summaries (2025–2026 updates, wound care, hospital immunization, obstetrics, and newborn care — high-level only, zero commercial items copied), **`sw.js v4`**, and **`53`** passing private checks.
 
