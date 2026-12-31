@@ -2,6 +2,9 @@
 
 All entries record **public showcase changes** only, referencing the **private production commit (short hash)** they were derived from.
 
+## `2026-12-31` — `v0.6.17 / v36`: Single Living Movable AI Orb (Zero Visual Clutter) *(private source: `63dc6a7`)*
+- Updated [`README.md`](./README.md), [`README.pt-BR.md`](./README.pt-BR.md), [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md), [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md), and [`docs/SECURITY-OVERVIEW.md`](./docs/SECURITY-OVERVIEW.md) to reflect **`sw.js v36`** and **`137/137`** green checks: all fixed Triad seals (header, welcome hero, tour popup, hub header) stay frozen and static while **only the single movable floating orb** animates (`Falando`/`Pensando` status pill) and activates the AI Quick Hub, reducing visual clutter and mobile GPU/battery load.
+
 ## `2026-12-31` — `v0.6.16 / v35`: Florence Lamp Theme, Collapsible Sidebar, Cover Triad Showcase, Top-10 Daily Notification, RLS Analytics & Canonical Triad Rules (`PR-01..PR-22` + CI) *(private source: `b8326b4`)*
 - Updated [`README.md`](./README.md), [`README.pt-BR.md`](./README.pt-BR.md), [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md), [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md), and [`docs/SECURITY-OVERVIEW.md`](./docs/SECURITY-OVERVIEW.md) to reflect:
   - **UI & Visual Identity (`v32–v35`):** compact **Florence Nightingale Lamp** (`PD` unlit / `PN` lit + `AUTO` chip driven by local device clock `07:00`/`19:00`), full-width Triad header (`1024px+` single row), collapsible sidebar (`252px ↔ 72px` desktop rail / foldable mobile bar, `1220px/1380px` study board, `0` overflow at `320px`), and cover translucent Triad Hero watermark + obsidian **`A Tríade de Juízes`** governance showcase band;
