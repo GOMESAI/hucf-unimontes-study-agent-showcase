@@ -2,6 +2,14 @@
 
 All entries record **public showcase changes** only, referencing the **private production commit (short hash)** they were derived from.
 
+## `2026-12-30` — `v0.6.15 / v31`: Voice Humanization, Free AI Tier Routing, Framing Audit & Clock Auto-Theme (`07:00`/`19:00`) *(private source: `2a16c3f`)*
+- Updated [`README.md`](./README.md) and [`README.pt-BR.md`](./README.pt-BR.md) to reflect:
+  - **Voice (`v26a` + Stage 1):** mobile-isolated `iOS/WebKit` fixes confirmed on device, ranked local `pt-BR` voice selector, device-saved speed, spoken-text cleanup, and honest in-app voice guides (`VOICE_ENABLED` unchanged for server STT);
+  - **Pilot Ops & Governance:** `4`-week cycle lock (extended cycles visible-but-locked for non-admins, unrestricted for server-verified admins), `48h`-SLA support inbox, notifications, formal lifecycle messages, and `3`-change locked nicknames;
+  - **Free AI Routing (Stage 2):** small model default, larger model only for hard questions with daily caps, exact SHA-256 cache (no semantic cache for health/law), `3/min` & `20/day` limits, `70/90/100%` circuit breaker, honest source-cited static fallback, and `pgvector` `HNSW` + Portuguese FTS hybrid search design (zero Vectorize);
+  - **Responsive Hardening & Auto-Theme (`v31`):** `overflow-wrap: anywhere` identifier wrapping, `viewport-fit=cover`, `dvh` safe-area modals/tour, `16px` inputs, `>= 44px` tap targets, and local device clock theme (`07:00` light / `19:00` dark with permanent **`Auto / Claro / Escuro`** manual override).
+- Zero commercial content, question-bank items, PDFs, private diary, SQL, prompts, or emails copied.
+
 ## `2026-12-30` — `v0.6.14-ios-silent-tts-stt-fix`: Silent TTS Detection, Audio/Mic Cross-Stop & Continuous iOS STT *(private source: `28364eb`)*
 - Updated [`README.md`](./README.md) and [`README.pt-BR.md`](./README.pt-BR.md) to reflect **`silent_playback`** fast-end detection (`boundary` + elapsed-time sanity check with post-`start` default-voice retry), larger iOS utterance chunks (`1200` chars), audio/mic cross-stop, continuous `STT` (`resultIndex` accumulation, silence auto-finalize, premature-pause auto-restart, guaranteed `"Parar"` → `"Falar"` reset), **`sw.js v24`** (`voice.js?v=24`, `app.js?v=24`), and **`109`** passing private checks (`VOICE_ENABLED` unchanged for server STT only).
 
