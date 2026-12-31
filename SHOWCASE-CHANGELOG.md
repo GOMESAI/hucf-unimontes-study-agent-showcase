@@ -2,6 +2,9 @@
 
 All entries record **public showcase changes** only, referencing the **private production commit (short hash)** they were derived from.
 
+## `2026-12-31` — `v0.6.18 / v37`: Plain-Language Track Map, Collapsible Weeks & Clear Tags *(private source: `b9f6367`)*
+- Updated [`README.md`](./README.md), [`README.pt-BR.md`](./README.pt-BR.md), [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md), [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md), and [`docs/SECURITY-OVERVIEW.md`](./docs/SECURITY-OVERVIEW.md) to reflect **`sw.js v37`** and **`143/143`** green checks: presentation-only track cleanup showing the 4 shared subjects once, track-specific competencies in plain Portuguese, a plain lay-friendly note clarifying `S1–S4` vs. weeks and `T1–T6`/`N1–N7`, collapsible weeks with the current week highlighted, free-reference complementary modules, `Obrigatório`/`Revisão`/`Reforço`/`Complementar` tags, per-module/week progress, and collapsed optional internal codes (`19/19` `320–1366px` zero-overflow matrix, zero data mutations).
+
 ## `2026-12-31` — `v0.6.17 / v36`: Single Living Movable AI Orb (Zero Visual Clutter) *(private source: `63dc6a7`)*
 - Updated [`README.md`](./README.md), [`README.pt-BR.md`](./README.pt-BR.md), [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md), [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md), and [`docs/SECURITY-OVERVIEW.md`](./docs/SECURITY-OVERVIEW.md) to reflect **`sw.js v36`** and **`137/137`** green checks: all fixed Triad seals (header, welcome hero, tour popup, hub header) stay frozen and static while **only the single movable floating orb** animates (`Falando`/`Pensando` status pill) and activates the AI Quick Hub, reducing visual clutter and mobile GPU/battery load.
 
