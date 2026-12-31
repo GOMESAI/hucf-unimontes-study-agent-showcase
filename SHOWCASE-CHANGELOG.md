@@ -2,6 +2,13 @@
 
 All entries record **public showcase changes** only, referencing the **private production commit (short hash)** they were derived from.
 
+## `2026-12-31` — `v0.6.16 / v35`: Florence Lamp Theme, Collapsible Sidebar, Cover Triad Showcase, Top-10 Daily Notification, RLS Analytics & Canonical Triad Rules (`PR-01..PR-22` + CI) *(private source: `b8326b4`)*
+- Updated [`README.md`](./README.md), [`README.pt-BR.md`](./README.pt-BR.md), [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md), [`docs/METHODOLOGY.md`](./docs/METHODOLOGY.md), and [`docs/SECURITY-OVERVIEW.md`](./docs/SECURITY-OVERVIEW.md) to reflect:
+  - **UI & Visual Identity (`v32–v35`):** compact **Florence Nightingale Lamp** (`PD` unlit / `PN` lit + `AUTO` chip driven by local device clock `07:00`/`19:00`), full-width Triad header (`1024px+` single row), collapsible sidebar (`252px ↔ 72px` desktop rail / foldable mobile bar, `1220px/1380px` study board, `0` overflow at `320px`), and cover translucent Triad Hero watermark + obsidian **`A Tríade de Juízes`** governance showcase band;
+  - **Ranking, Privacy & Owner Mode (`v33`):** first-name greeting/header badge (ranking nickname restricted strictly to Ranking with a `Você` highlight), change-only daily **Top-10 ranking-movement notification** (`1×/UTC day`, never exposing other users), and lightweight **Supabase RLS behavioral analytics** in Owner Mode (retention `24h/7d/2+ days`, track breakdown, CSS-only tab usage bars, sortable Top 25, CSV export);
+  - **Governance, SSOT & CI (`v0.6.16`):** canonical permanent Triad rules (`PR-01..PR-22`, `5` blocking gates, governed 3-loop self-learning), GitHub Actions CI (`qa_gate`, **`136/136` tests green**, deterministic SSOT metrics, fail-closed showcase leak scan), updated LGPD legal-basis / anti-derivation / international-transfer privacy posture, and exact active counts (`69` sources, `43` honestly marked `needs_full_pdf_check`, `7` revocation guards, `123` acronyms, `97` chunks, `114` unique questions, `29` PDF guides, `102` isolated post-launch staged questions).
+- Zero commercial content, question-bank items, PDFs, private diary, learning log, SQL, prompts, `.agent/`, `.github/`, or personal emails copied.
+
 ## `2026-12-30` — `v0.6.15 / v31`: Voice Humanization, Free AI Tier Routing, Framing Audit & Clock Auto-Theme (`07:00`/`19:00`) *(private source: `2a16c3f`)*
 - Updated [`README.md`](./README.md) and [`README.pt-BR.md`](./README.pt-BR.md) to reflect:
   - **Voice (`v26a` + Stage 1):** mobile-isolated `iOS/WebKit` fixes confirmed on device, ranked local `pt-BR` voice selector, device-saved speed, spoken-text cleanup, and honest in-app voice guides (`VOICE_ENABLED` unchanged for server STT);

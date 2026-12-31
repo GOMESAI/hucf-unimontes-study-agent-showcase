@@ -1,6 +1,6 @@
 # Engineering Methodology & Triad Governance
 
-> **Status:** `IN DEVELOPMENT` — *plain-text governance note only (no fabricated or borrowed seal artwork).*
+> **Status:** `IN DEVELOPMENT` — *official Triad seal integrated (`2026-12-30`); canonical rules `PR-01..PR-22` + `5` blocking gates enforced in CI.*
 
 ---
 
@@ -30,8 +30,8 @@ Rather than letting a single workflow write, approve, and publish unverified con
 
 ## 3. Validation & Testing Approach
 
-- **Automated Private Gate (`0` errors baseline):** Checks schema integrity, citation presence, revoked-norm guards, forbidden-term isolation, strict CSP (zero inline `<script>` / event handlers), secret patterns, and SHA-256 manifest consistency.
-- **Automated Test Suite (`53` checks passing):** Covers retrieval precision/refusal, strict track isolation across `7` revoked-norm guards (including `2024–2025` nursing council updates), programmatic clinical math verification (drip rates, dilution, pediatric oral rehydration, Dengue IV fluid expansion), 4-week shift-pilot schema & check-in invariants, continued error remediation wiring, strict `> 80%` level gating, safe shuffling invariants, public bundle invariants, proxy security invariants, and benchmark rubric scoring.
+- **Automated Private Gate (`0` errors baseline) & CI:** Checks schema integrity, citation presence, revoked-norm guards, forbidden-term isolation, strict CSP (zero inline `<script>` / event handlers), canonical Triad rules (`PR-01..PR-22`, `5` blocking gates, governed 3-loop self-learning), secret patterns, fail-closed showcase leak scan, deterministic SSOT metrics, and SHA-256 manifest consistency.
+- **Automated Test Suite (`136/136` checks passing, `0` failures):** Covers retrieval precision/refusal, strict track isolation across `7` revoked-norm guards, **`69`** active official sources (`43` flagged `needs_full_pdf_check`), **`97`** chunks, **`114`** unique commented items (`66` per track), **`29`** pre-exam PDF guides, **`102`** isolated post-launch staged items, programmatic clinical math checks, 4-week shift-pilot invariants, `> 80%` level gating, Top-10 daily notification (zero third-party exposure), RLS Dev analytics, Florence Lamp `PD`/`PN` + `AUTO` clock theme, collapsible rail/mobile fold, single-active-session epoch enforcement, Stage 2 AI routing/exact-cache/circuit-breaker (`70/90/100%`), iOS/WebKit `v26a` voice safeguards + Stage 1 humanization, and zero-weakened-assertion CI hygiene.
 - **Headless Visual Inspection:** Multi-viewport captures and rendered DOM verification under strict `script-src 'self'` CSP headers caught real layout, orphan-box, and missing-control issues before release.
 - **Blind Live Evaluation:** A `20`-question blind Portuguese benchmark run against the deployed pilot tests factual grounding, revoked-norm traps, honest refusals, citation formatting, and automatic provider failover.
 
